@@ -12,7 +12,8 @@ final class ScreenFactory {
     }
 
     func makeDiscoveryScreen() -> UIViewController {
-        let controller = DiscoveryViewController()
+        let viewModel = DiscoveryViewModel(catService: catService, favoritesStore: favoritesStore)
+        let controller = DiscoveryViewController(viewModel: viewModel)
         return embedInTab(controller, title: "Discover", systemImage: "cat", identifier: "nav.discovery")
     }
 
