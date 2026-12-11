@@ -42,6 +42,21 @@ final class DiscoveryViewController: UIViewController {
         return label
     }()
 
+    // Bonus: one button per breed filter, and a label whose accessibility
+    // value is the active filter (all, tabby or siamese).
+    private let breedButtons: [BreedFilter: UIButton] = Dictionary(
+        uniqueKeysWithValues: BreedFilter.allCases.map { filter in
+            (filter, DiscoveryViewController.makeButton(title: filter.title, identifier: "breed.\(filter.rawValue)"))
+        }
+    )
+
+    private let breedSelectionLabel: UILabel = {
+        let label = DiscoveryViewController.makeLabel(textStyle: .footnote)
+        label.textColor = .secondaryLabel
+        label.accessibilityIdentifier = "breed.selection"
+        return label
+    }()
+
     private let retryButton = DiscoveryViewController.makeButton(title: "Retry", identifier: "cat.retry")
     private let favoriteButton = DiscoveryViewController.makeButton(title: "Favorite", identifier: "cat.favorite")
     private let nextButton = DiscoveryViewController.makeButton(title: "Next", identifier: "cat.next")
@@ -83,7 +98,13 @@ final class DiscoveryViewController: UIViewController {
         actionsStack.spacing = 12
         actionsStack.distribution = .fillEqually
 
+        let breedStack = UIStackView(arrangedSubviews: BreedFilter.allCases.compactMap { breedButtons[$0] })
+        breedStack.axis = .horizontal
+        breedStack.spacing = 8
+        breedStack.distribution = .fillEqually
+
         let contentStack = UIStackView(arrangedSubviews: [
+            breedStack, breedSelectionLabel,
             loadingIndicator, catImageView, nameLabel, breedLabel, errorLabel, retryButton, actionsStack
         ])
         contentStack.axis = .vertical
@@ -99,7 +120,8 @@ final class DiscoveryViewController: UIViewController {
             contentStack.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -20),
             catImageView.widthAnchor.constraint(equalToConstant: 160),
             catImageView.heightAnchor.constraint(equalToConstant: 160),
-            actionsStack.widthAnchor.constraint(equalTo: contentStack.widthAnchor)
+            actionsStack.widthAnchor.constraint(equalTo: contentStack.widthAnchor),
+            breedStack.widthAnchor.constraint(equalTo: contentStack.widthAnchor)
         ])
     }
 
@@ -114,9 +136,15 @@ final class DiscoveryViewController: UIViewController {
         favoriteButton.addAction(UIAction { [weak self] _ in
             self?.viewModel.favoriteDisplayedCat()
         }, for: .touchUpInside)
+        for (filter, button) in breedButtons {
+            button.addAction(UIAction { [weak self] _ in
+                self?.viewModel.selectBreed(filter)
+            }, for: .touchUpInside)
+        }
     }
 
     private func render() {
+        renderBreedFilter()
         let state = viewModel.state
         let isLoading = state == .loading
         let cat = viewModel.displayedCat
@@ -151,6 +179,21 @@ final class DiscoveryViewController: UIViewController {
             breedLabel.text = cat.breedName
             favoriteButton.configuration?.title = viewModel.isDisplayedCatFavorite ? "Saved" : "Favorite"
         }
+    }
+
+    // The selected breed button is filled, the others are gray. The buttons
+    // stay usable while a cat is loading.
+    private func renderBreedFilter() {
+        let active = viewModel.breedFilter
+        for (filter, button) in breedButtons {
+            let isActive = filter == active
+            var configuration: UIButton.Configuration = isActive ? .filled() : .gray()
+            configuration.title = filter.title
+            button.configuration = configuration
+            button.isSelected = isActive
+        }
+        breedSelectionLabel.text = "Showing: \(active.title)"
+        breedSelectionLabel.accessibilityValue = active.rawValue
     }
 
     private static func makeLabel(textStyle: UIFont.TextStyle) -> UILabel {

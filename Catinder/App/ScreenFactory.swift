@@ -5,14 +5,20 @@ import UIKit
 final class ScreenFactory {
     private let catService: CatService
     private let favoritesStore: FavoritesStore
+    private let breedFilterStore: BreedFilterStore
 
-    init(catService: CatService, favoritesStore: FavoritesStore) {
+    init(catService: CatService, favoritesStore: FavoritesStore, breedFilterStore: BreedFilterStore) {
         self.catService = catService
         self.favoritesStore = favoritesStore
+        self.breedFilterStore = breedFilterStore
     }
 
     func makeDiscoveryScreen() -> UIViewController {
-        let viewModel = DiscoveryViewModel(catService: catService, favoritesStore: favoritesStore)
+        let viewModel = DiscoveryViewModel(
+            catService: catService,
+            favoritesStore: favoritesStore,
+            breedFilterStore: breedFilterStore
+        )
         let controller = DiscoveryViewController(viewModel: viewModel)
         return embedInTab(controller, title: "Discover", systemImage: "cat", identifier: "nav.discovery")
     }

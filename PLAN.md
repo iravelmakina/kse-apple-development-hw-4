@@ -120,6 +120,30 @@ commit, then stop for review.
 4. Tests listed above (unit tests may land with steps 1-3 where practical).
 5. Bonus, if the base is green.
 
+## Bonus plan: breed filter
+
+Started after the base was committed with 28/28 local tests passing.
+
+- `BreedFilter` enum: `all`, `tabby`, `siamese`; `breedID` is `nil`,
+  `"tabby"`, `"siamese"`.
+- `BreedFilterStore`: saves the active filter in `UserDefaults`; missing value
+  means `all`. `CATINDER_RESET=1` resets it to `all` together with favorites.
+- `DiscoveryViewModel`: starts with the saved filter, passes `breedID` to every
+  request (first, next, retry). `selectBreed(_:)` saves the filter and requests
+  a cat for it from the same service. If a request is already running, the new
+  selection shows at once, and when the running request finishes its result is
+  dropped and one request for the new filter starts. Still one request at a time.
+- Discovery screen: three buttons `breed.all`, `breed.tabby`, `breed.siamese`
+  (the selected one is filled), and a label `breed.selection` whose accessibility
+  value is `all`, `tabby` or `siamese`. Buttons stay usable while loading.
+  Not a `UISegmentedControl`: its segments cannot get their own identifiers in a
+  supported way.
+- Favorites are not touched by any of this.
+- Tests: store (default, save, reset), view model (filter used by first, next,
+  retry and selection, saved filter used at start, selection while loading),
+  UI (selection value, Tabby milo/leo/milo, Siamese luna, filter survives
+  relaunch and reset restores all, favorites unchanged across switches).
+
 ## Verification
 
 ```sh
