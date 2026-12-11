@@ -2,3 +2,6 @@
 DerivedData/
 *.xcresult
 **/xcuserdata/
+
+# Course materials for the agent (not for the public repo)
+.context/
