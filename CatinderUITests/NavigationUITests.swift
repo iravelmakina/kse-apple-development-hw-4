@@ -1,7 +1,7 @@
 import XCTest
 
 @MainActor
-final class NavigationUITests: XCTestCase {
+final class NavigationUITests: CatinderUITestCase {
     func testLaunchSelectsDiscoveryAndTabsSwitchScreens() {
         let app = launchCatinder()
         let discoveryTab = app.buttons["nav.discovery"]

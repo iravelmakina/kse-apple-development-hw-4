@@ -2,7 +2,7 @@ import XCTest
 
 // Bonus: breed filter on the discovery screen, through the real app.
 @MainActor
-final class BreedFilterUITests: XCTestCase {
+final class BreedFilterUITests: CatinderUITestCase {
     private func selection(in app: XCUIApplication) -> String? {
         app.staticTexts["breed.selection"].value as? String
     }

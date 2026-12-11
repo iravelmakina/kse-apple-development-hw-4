@@ -3,7 +3,7 @@ import XCTest
 // Favorites through the real app: adding, order, remove, navigation and
 // persistence across relaunches.
 @MainActor
-final class FavoritesUITests: XCTestCase {
+final class FavoritesUITests: CatinderUITestCase {
     // Type-agnostic lookup, so the test does not depend on how a row is built.
     private func favoriteRow(_ id: String, in app: XCUIApplication) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: "favorite.\(id)").firstMatch

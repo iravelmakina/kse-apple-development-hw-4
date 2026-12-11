@@ -1,8 +1,11 @@
 import XCTest
 
-// Shared by my UI tests: launch the app the way the grader does, with a
+// Base class for my UI tests: launch the app the way the grader does, with a
 // scenario and, on the first launch of a test, a reset of saved favorites.
-extension XCTestCase {
+// A base class rather than an extension on XCTestCase: the staff grading
+// class is compiled into this same target, and a helper of the same name on
+// every XCTestCase could stop it from compiling.
+class CatinderUITestCase: XCTestCase {
     @MainActor
     func launchCatinder(scenario: String = "success", reset: Bool = true) -> XCUIApplication {
         continueAfterFailure = false

@@ -3,7 +3,7 @@ import XCTest
 // Discovery screen through the real app and the real fixture service
 // (1 second per request, 30 seconds in the loading scenario).
 @MainActor
-final class DiscoveryUITests: XCTestCase {
+final class DiscoveryUITests: CatinderUITestCase {
     func testFirstCatIsMiloWithImage() {
         let app = launchCatinder(scenario: "success")
 
@@ -52,5 +52,9 @@ final class DiscoveryUITests: XCTestCase {
         waitForCat("milo", in: app)
         XCTAssertFalse(app.staticTexts["cat.error"].exists)
         XCTAssertFalse(app.buttons["cat.retry"].exists)
+
+        // Same service after retry: the next cat continues the sequence.
+        app.buttons["cat.next"].tap()
+        waitForCat("luna", in: app)
     }
 }

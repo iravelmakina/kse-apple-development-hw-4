@@ -16,6 +16,8 @@ private final class FakeCatService: CatService {
 
     func nextCat(breedID: String?) async throws -> Cat {
         requestedBreedIDs.append(breedID)
+        // More requests than prepared results is a test failure, not a crash.
+        guard !results.isEmpty else { throw FixtureFailure.unavailable }
         return try results.removeFirst().get()
     }
 }
@@ -179,5 +181,19 @@ final class DiscoveryViewModelTests: XCTestCase {
 
         XCTAssertEqual(store.favorites.map(\.id), ["milo", "leo"])
     }
-}
 
+    func testReselectingTheSameFilterWhileLoadingKeepsTheResult() async {
+        let service = FakeCatService(results: [.success(milo), .success(luna)])
+        let viewModel = makeViewModel(service)
+
+        let first = viewModel.loadNextCat()
+        // all -> tabby -> all while the "all" request is still running.
+        viewModel.selectBreed(.tabby)
+        viewModel.selectBreed(.all)
+        await first?.value
+        await viewModel.currentRequest?.value
+
+        XCTAssertEqual(service.requestedBreedIDs, [nil], "No extra request: the filter ended where it started")
+        XCTAssertEqual(viewModel.state, .loaded(milo))
+    }
+}
