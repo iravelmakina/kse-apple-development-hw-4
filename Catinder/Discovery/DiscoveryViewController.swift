@@ -42,19 +42,18 @@ final class DiscoveryViewController: UIViewController {
         return label
     }()
 
-    // Bonus: one button per breed filter, and a label whose accessibility
-    // value is the active filter (all, tabby or siamese).
-    private let breedButtons: [BreedFilter: UIButton] = Dictionary(
-        uniqueKeysWithValues: BreedFilter.allCases.map { filter in
-            (filter, DiscoveryViewController.makeButton(title: filter.title, identifier: "breed.\(filter.rawValue)"))
-        }
-    )
+    // Bonus: All / Tabby / Siamese buttons and the selection label.
+    private let breedFilterBar = BreedFilterBar()
 
-    private let breedSelectionLabel: UILabel = {
-        let label = DiscoveryViewController.makeLabel(textStyle: .footnote)
-        label.textColor = .secondaryLabel
-        label.accessibilityIdentifier = "breed.selection"
-        return label
+    // Everything scrolls, so large text sizes and landscape stay reachable.
+    // The scroll view keeps its content clear of the title and tab bar.
+    private let scrollView = UIScrollView()
+    private let actionsStack: UIStackView = {
+        let stackView = UIStackView()
+        stackView.axis = .horizontal
+        stackView.spacing = 12
+        stackView.distribution = .fillEqually
+        return stackView
     }()
 
     private let retryButton = DiscoveryViewController.makeButton(title: "Retry", identifier: "cat.retry")
@@ -75,6 +74,11 @@ final class DiscoveryViewController: UIViewController {
         view.backgroundColor = .systemBackground
         setupLayout()
         setupActions()
+        updateStackAxes()
+        // Re-check the button rows when the user changes the text size.
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (controller: DiscoveryViewController, _) in
+            controller.updateStackAxes()
+        }
 
         viewModel.onChange = { [weak self] in
             self?.render()
@@ -93,36 +97,48 @@ final class DiscoveryViewController: UIViewController {
     }
 
     private func setupLayout() {
-        let actionsStack = UIStackView(arrangedSubviews: [favoriteButton, nextButton])
-        actionsStack.axis = .horizontal
-        actionsStack.spacing = 12
-        actionsStack.distribution = .fillEqually
-
-        let breedStack = UIStackView(arrangedSubviews: BreedFilter.allCases.compactMap { breedButtons[$0] })
-        breedStack.axis = .horizontal
-        breedStack.spacing = 8
-        breedStack.distribution = .fillEqually
+        actionsStack.addArrangedSubview(favoriteButton)
+        actionsStack.addArrangedSubview(nextButton)
 
         let contentStack = UIStackView(arrangedSubviews: [
-            breedStack, breedSelectionLabel,
+            breedFilterBar,
             loadingIndicator, catImageView, nameLabel, breedLabel, errorLabel, retryButton, actionsStack
         ])
         contentStack.axis = .vertical
         contentStack.alignment = .center
         contentStack.spacing = 16
         contentStack.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(contentStack)
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentStack)
 
-        let guide = view.safeAreaLayoutGuide
+        // Content starts at the top, so the breed row stays in one place in
+        // every state. contentLayoutGuide is the scrollable area,
+        // frameLayoutGuide the visible one: equal widths mean vertical scrolling only.
+        let content = scrollView.contentLayoutGuide
         NSLayoutConstraint.activate([
-            contentStack.centerYAnchor.constraint(equalTo: guide.centerYAnchor),
-            contentStack.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 20),
-            contentStack.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -20),
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            contentStack.topAnchor.constraint(equalTo: content.topAnchor, constant: 20),
+            contentStack.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -20),
+            contentStack.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 20),
+            contentStack.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20),
+            contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -40),
             catImageView.widthAnchor.constraint(equalToConstant: 160),
             catImageView.heightAnchor.constraint(equalToConstant: 160),
             actionsStack.widthAnchor.constraint(equalTo: contentStack.widthAnchor),
-            breedStack.widthAnchor.constraint(equalTo: contentStack.widthAnchor)
+            breedFilterBar.widthAnchor.constraint(equalTo: contentStack.widthAnchor)
         ])
+    }
+
+    // At accessibility text sizes, button rows stack vertically so their
+    // titles are not broken mid-word.
+    private func updateStackAxes() {
+        let isLargeText = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        actionsStack.axis = isLargeText ? .vertical : .horizontal
+        breedFilterBar.setStacksVertically(isLargeText)
     }
 
     private func setupActions() {
@@ -136,15 +152,13 @@ final class DiscoveryViewController: UIViewController {
         favoriteButton.addAction(UIAction { [weak self] _ in
             self?.viewModel.favoriteDisplayedCat()
         }, for: .touchUpInside)
-        for (filter, button) in breedButtons {
-            button.addAction(UIAction { [weak self] _ in
-                self?.viewModel.selectBreed(filter)
-            }, for: .touchUpInside)
+        breedFilterBar.onSelect = { [weak self] filter in
+            self?.viewModel.selectBreed(filter)
         }
     }
 
     private func render() {
-        renderBreedFilter()
+        breedFilterBar.show(selected: viewModel.breedFilter)
         let state = viewModel.state
         let isLoading = state == .loading
         let cat = viewModel.displayedCat
@@ -177,23 +191,13 @@ final class DiscoveryViewController: UIViewController {
             // The grader reads the cat id from the accessibility value.
             nameLabel.accessibilityValue = cat.id
             breedLabel.text = cat.breedName
-            favoriteButton.configuration?.title = viewModel.isDisplayedCatFavorite ? "Saved" : "Favorite"
+            // Saved cats get a lighter button so "Saved" looks different.
+            // It stays tappable: saving again is allowed and changes nothing.
+            let isFavorite = viewModel.isDisplayedCatFavorite
+            var configuration: UIButton.Configuration = isFavorite ? .tinted() : .filled()
+            configuration.title = isFavorite ? "Saved" : "Favorite"
+            favoriteButton.configuration = configuration
         }
-    }
-
-    // The selected breed button is filled, the others are gray. The buttons
-    // stay usable while a cat is loading.
-    private func renderBreedFilter() {
-        let active = viewModel.breedFilter
-        for (filter, button) in breedButtons {
-            let isActive = filter == active
-            var configuration: UIButton.Configuration = isActive ? .filled() : .gray()
-            configuration.title = filter.title
-            button.configuration = configuration
-            button.isSelected = isActive
-        }
-        breedSelectionLabel.text = "Showing: \(active.title)"
-        breedSelectionLabel.accessibilityValue = active.rawValue
     }
 
     private static func makeLabel(textStyle: UIFont.TextStyle) -> UILabel {

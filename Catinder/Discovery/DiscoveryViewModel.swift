@@ -17,9 +17,10 @@ final class DiscoveryViewModel {
     // The running request, or nil. Only one request may run at a time.
     // Readable (not settable) from tests, so they can wait for it.
     private(set) var currentRequest: Task<Void, Never>?
-    // Set when the filter changes while a request is running: that request's
-    // result is for the old filter, so it is dropped and a new one starts.
-    private var needsRequestForNewFilter = false
+    // The filter the running request was started with. If the user picks a
+    // different filter meanwhile, that request's result is dropped and a new
+    // request for the new filter starts.
+    private var requestedFilter: BreedFilter?
 
     // The first request starts as soon as the screen appears, so begin in loading.
     private(set) var state: State = .loading
@@ -59,6 +60,7 @@ final class DiscoveryViewModel {
 
         let service = catService
         let breedID = breedFilter.breedID
+        requestedFilter = breedFilter
         let request = Task { [weak self] in
             let result: Result<Cat, Error>
             do {
@@ -74,13 +76,13 @@ final class DiscoveryViewModel {
     }
 
     // Selecting a filter saves it and asks for a cat of that breed. If a
-    // request is running, the new cat is requested as soon as it finishes.
+    // request is running, only the selection changes now; when that request
+    // finishes, a new one starts if its filter is no longer the selected one.
     @discardableResult
     func selectBreed(_ filter: BreedFilter) -> Task<Void, Never>? {
         breedFilter = filter
         breedFilterStore.filter = filter
         if currentRequest != nil {
-            needsRequestForNewFilter = true
             onChange?()
             return nil
         }
@@ -96,8 +98,8 @@ final class DiscoveryViewModel {
 
     private func finishRequest(with result: Result<Cat, Error>) {
         currentRequest = nil
-        if needsRequestForNewFilter {
-            needsRequestForNewFilter = false
+        if requestedFilter != breedFilter {
+            // The result is for a filter that is no longer selected.
             loadNextCat()
             return
         }

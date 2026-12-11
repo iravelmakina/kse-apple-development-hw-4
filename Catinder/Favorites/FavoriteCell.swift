@@ -2,8 +2,8 @@ import UIKit
 
 // One saved cat: icon, name, breed and a Remove button.
 // The name label carries `favorite.<id>` (value = id); the button carries
-// `favorite.remove.<id>`. The cell itself is not an accessibility element,
-// so XCUITest can reach both of them.
+// `favorite.remove.<id>`. The cell is left as a container (it is not made an
+// accessibility element), so XCUITest can reach both of them.
 final class FavoriteCell: UITableViewCell {
     static let reuseIdentifier = "FavoriteCell"
 
