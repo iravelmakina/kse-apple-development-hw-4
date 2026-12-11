@@ -52,9 +52,10 @@ UIKit + MVVM + a small coordinator.
   (no-op if the id is already saved), `remove(id:)`, `removeAll()`. Takes a
   `UserDefaults` instance so tests use their own suite.
 - `Catinder/Discovery/DiscoveryViewModel.swift`: state `loading`,
-  `loaded(Cat)`, `failed`; `start()`, `next()`, `retry()` start a request only
-  if none is in flight and always ask the same service; `favoriteCurrentCat()`.
-  Each request runs in a `Task` that the view model keeps, so tests can await it.
+  `loaded(Cat)`, `failed`; `loadNextCat()` (used for the first cat, next and
+  retry) starts a request only if none is in flight and always asks the same
+  service; `favoriteDisplayedCat()`. Each request runs in a `Task` that the
+  view model keeps, so tests can await it.
 - `Catinder/Discovery/DiscoveryViewController.swift`: renders the state.
 - `Catinder/Favorites/FavoritesViewModel.swift`,
   `Catinder/Favorites/FavoritesViewController.swift`: list from the store,
@@ -88,8 +89,8 @@ UIKit + MVVM + a small coordinator.
 
 ## Tests I will add (new files only)
 
-Unit (`CatinderTests`, fake `CatService` that returns or throws immediately, or
-waits until the test resumes it; no sleeps):
+Unit (`CatinderTests`, fake `CatService` that returns or throws prepared
+results immediately; no sleeps):
 - `LaunchConfiguration`: each scenario -> correct `failFirst`; reset flag.
 - `FavoritesStore`: add, idempotent add, insertion order, remove, remove then
   re-add appends, survives a new store on the same `UserDefaults` suite,
@@ -170,3 +171,20 @@ asks for Xcode 26.3. I run the command unchanged on 26.6 and rely on CI for
   generous `waitForExistence` timeouts and the suite will be slower.
 - Xcode 26.6 locally vs 26.3 in the README/CI.
 - Time: HW5 is due 13 Dec. Bonus only if the base is green.
+- Known limitation (bonus): picking a breed while a request is pending waits
+  for that request to finish, then asks for the new breed. In the `loading`
+  scenario that means up to two 30-second waits. Allowed by the contract (one
+  request at a time); cancelling the pending request would be faster but adds
+  more state to get right.
+- Tapping the breed that is already selected (when nothing is loading) asks
+  for that breed's next cat, because the contract says selecting a filter
+  requests a cat.
+- My UI test helpers live in a base class `CatinderUITestCase`, not in an
+  extension on `XCTestCase`: the staff `HW4GradingTests` class is compiled into
+  the same target, and a same-named helper on every test case could stop it
+  from compiling. (The test reviewer reproduced that compile error.)
+- Timing seen by the test reviewer: in `success` the first request (1 s) can
+  finish before `launch()` returns, so the pending state is only reliably
+  visible in the `loading` scenario, as the contract intends. Hiding next and
+  favorite while loading is still required: a visible disabled button is
+  reported as hittable.
