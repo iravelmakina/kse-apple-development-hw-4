@@ -18,7 +18,8 @@ final class ScreenFactory {
     }
 
     func makeFavoritesScreen() -> UIViewController {
-        let controller = FavoritesViewController()
+        let viewModel = FavoritesViewModel(favoritesStore: favoritesStore)
+        let controller = FavoritesViewController(viewModel: viewModel)
         return embedInTab(controller, title: "Favorites", systemImage: "heart", identifier: "nav.favorites")
     }
 

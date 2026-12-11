@@ -4,13 +4,6 @@ import XCTest
 // (1 second per request, 30 seconds in the loading scenario).
 @MainActor
 final class DiscoveryUITests: XCTestCase {
-    // Waits until the cat on screen has this id. XCTest's waiting API, no sleeps.
-    private func waitForCat(_ id: String, in app: XCUIApplication) {
-        let name = app.staticTexts["cat.name"]
-        let shown = expectation(for: NSPredicate(format: "value == %@", id), evaluatedWith: name)
-        wait(for: [shown], timeout: 10)
-    }
-
     func testFirstCatIsMiloWithImage() {
         let app = launchCatinder(scenario: "success")
 

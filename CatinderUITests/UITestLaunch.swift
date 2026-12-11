@@ -14,4 +14,12 @@ extension XCTestCase {
         app.launch()
         return app
     }
+
+    // Waits until the cat on screen has this id. XCTest's waiting API, no sleeps.
+    @MainActor
+    func waitForCat(_ id: String, in app: XCUIApplication) {
+        let name = app.staticTexts["cat.name"]
+        let shown = expectation(for: NSPredicate(format: "value == %@", id), evaluatedWith: name)
+        wait(for: [shown], timeout: 10)
+    }
 }
