@@ -196,4 +196,50 @@ final class DiscoveryViewModelTests: XCTestCase {
         XCTAssertEqual(service.requestedBreedIDs, [nil], "No extra request: the filter ended where it started")
         XCTAssertEqual(viewModel.state, .loaded(milo))
     }
+
+    // MARK: Bonus: switching filter during a request, with the real fixture
+    //
+    // These use the supplied FixtureCatService (1 s per request), because the
+    // point is what the fixture counts: a switched-away request must not use up
+    // a cat or the fail-first failure. The switch happens synchronously, before
+    // the request can finish, so the outcome does not depend on timing.
+
+    func testSwitchingDuringARequestDoesNotSkipACatOfTheOldFilter() async {
+        let viewModel = makeViewModel(FixtureCatService())
+
+        let first = viewModel.loadNextCat()               // "all" request running
+        viewModel.selectBreed(.tabby)
+        await first?.value
+        await viewModel.currentRequest?.value
+        XCTAssertEqual(viewModel.state, .loaded(milo), "First tabby cat")
+
+        await viewModel.selectBreed(.all)?.value
+        XCTAssertEqual(viewModel.state, .loaded(milo), "The switched-away request did not use up milo")
+    }
+
+    func testSwitchingDuringTheFailFirstRequestStillShowsTheFailure() async {
+        let viewModel = makeViewModel(FixtureCatService(failFirst: true))
+
+        let first = viewModel.loadNextCat()
+        viewModel.selectBreed(.siamese)
+        await first?.value
+        await viewModel.currentRequest?.value
+        XCTAssertEqual(viewModel.state, .failed, "The first request of the service still fails")
+
+        await viewModel.loadNextCat()?.value              // retry
+        XCTAssertEqual(viewModel.state, .loaded(luna))
+    }
+
+    func testSwitchingAwayAndBackDuringARequestShowsTheCatNotAnError() async {
+        let viewModel = makeViewModel(FixtureCatService())
+
+        let first = viewModel.loadNextCat()
+        viewModel.selectBreed(.tabby)
+        viewModel.selectBreed(.all)
+        await first?.value
+        await viewModel.currentRequest?.value
+
+        XCTAssertEqual(viewModel.state, .loaded(milo))
+        XCTAssertNil(viewModel.currentRequest)
+    }
 }

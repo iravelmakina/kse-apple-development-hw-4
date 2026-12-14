@@ -18,8 +18,8 @@ final class DiscoveryViewModel {
     // Readable (not settable) from tests, so they can wait for it.
     private(set) var currentRequest: Task<Void, Never>?
     // The filter the running request was started with. If the user picks a
-    // different filter meanwhile, that request's result is dropped and a new
-    // request for the new filter starts.
+    // different filter meanwhile, that request is cancelled and a new request
+    // for the selected filter starts once it has stopped.
     private var requestedFilter: BreedFilter?
 
     // The first request starts as soon as the screen appears, so begin in loading.
@@ -76,13 +76,18 @@ final class DiscoveryViewModel {
     }
 
     // Selecting a filter saves it and asks for a cat of that breed. If a
-    // request is running, only the selection changes now; when that request
-    // finishes, a new one starts if its filter is no longer the selected one.
+    // request for another filter is running, it is cancelled: the service stops
+    // in its wait, before it uses up a cat or the fail-first failure. When the
+    // cancelled request has stopped, finishRequest starts the request for the
+    // selected filter, so there is still only one request at a time.
     @discardableResult
     func selectBreed(_ filter: BreedFilter) -> Task<Void, Never>? {
         breedFilter = filter
         breedFilterStore.filter = filter
-        if currentRequest != nil {
+        if let currentRequest {
+            if requestedFilter != filter {
+                currentRequest.cancel()
+            }
             onChange?()
             return nil
         }
@@ -98,8 +103,14 @@ final class DiscoveryViewModel {
 
     private func finishRequest(with result: Result<Cat, Error>) {
         currentRequest = nil
+        if case .failure(let error) = result, error is CancellationError {
+            // Cancelled by a filter switch: not a real failure. Ask again for the
+            // selected filter (also when the user switched away and back).
+            loadNextCat()
+            return
+        }
         if requestedFilter != breedFilter {
-            // The result is for a filter that is no longer selected.
+            // The result arrived for a filter that is no longer selected.
             loadNextCat()
             return
         }
