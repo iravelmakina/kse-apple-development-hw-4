@@ -97,9 +97,11 @@ results immediately; no sleeps):
   `removeAll`; added after the second review: a damaged saved entry is
   skipped without losing the others, a repeated id loads once, unreadable
   data starts empty and saving works again.
-- `AppCoordinator` (added after the second review): the reset flag clears
-  favorites and the breed filter before any screen exists; without it both
-  are kept.
+- Launch reset (added after the second review): `LaunchConfiguration.applyReset`
+  clears favorites and the breed filter only with the reset flag; without it
+  both are kept. `AppCoordinator` calls it before any screen exists. Tested
+  without UIKit: a first version built an `AppCoordinator` with a scene-less
+  `UIWindow`, which crashed on the iOS 26.2 simulator in CI.
 - `DiscoveryViewModel`: starts in loading; success -> loaded cat; failure ->
   failed; retry uses the same service and succeeds; a second `next()` while
   one is pending does not call the service again; favorite saves once.

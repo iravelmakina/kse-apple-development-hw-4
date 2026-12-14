@@ -85,7 +85,7 @@ are fixed or recorded in `AGENT_WORKLOG.md`.
 
 ## Tests
 
-- Unit (`CatinderTests`): launch configuration, the coordinator's reset, both stores (own `UserDefaults` suites, including damaged saved data), the
+- Unit (`CatinderTests`): launch configuration, the launch reset (`LaunchConfiguration.applyReset`, no UIKit), both stores (own `UserDefaults` suites, including damaged saved data), the
   discovery view model with a fake service that answers immediately (no sleeps), the favorites
   view model.
 - UI (`CatinderUITests`): launch with scenario/reset environment variables and wait with
