@@ -58,7 +58,8 @@ would need network to resolve, and grading runs without network). The app target
   closure. `DiscoveryViewController` only renders, inside a scroll view; next and favorite are
   **hidden** while loading (XCUITest reports a visible disabled button as hittable).
   `BreedFilter` + `BreedFilterStore` + `BreedFilterBar` are the bonus filter.
-- `Favorites/` — `FavoritesStore` (ordered `[Cat]` as JSON in `UserDefaults`, idempotent add),
+- `Favorites/` — `FavoritesStore` (ordered `[Cat]` as JSON in `UserDefaults`, idempotent add,
+  read cat by cat so a damaged entry is skipped),
   `FavoritesViewModel`, `FavoritesViewController` (table, reloads on every `viewWillAppear`),
   `FavoriteCell` (name label carries `favorite.<id>` with value = id; button `favorite.remove.<id>`).
 
@@ -77,14 +78,14 @@ Graded identifiers: `cat.loading`, `cat.image`, `cat.name` (value = cat id), `ca
 
 ## Current state
 
-Base and breed-filter bonus complete. 44 tests pass (32 unit, 12 UI, including 2 starter tests).
+Base and breed-filter bonus complete. 49 tests pass (37 unit, 12 UI, including 2 starter tests).
 Reviewed by three independent reviewer agents (one also ran its own 19-test grader-style suite),
 then by five more (one simulated the staff grader with its own `HW4GradingTests`); their findings
 are fixed or recorded in `AGENT_WORKLOG.md`.
 
 ## Tests
 
-- Unit (`CatinderTests`): launch configuration, both stores (own `UserDefaults` suites), the
+- Unit (`CatinderTests`): launch configuration, the coordinator's reset, both stores (own `UserDefaults` suites, including damaged saved data), the
   discovery view model with a fake service that answers immediately (no sleeps), the favorites
   view model.
 - UI (`CatinderUITests`): launch with scenario/reset environment variables and wait with

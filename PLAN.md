@@ -94,7 +94,12 @@ results immediately; no sleeps):
 - `LaunchConfiguration`: each scenario -> correct `failFirst`; reset flag.
 - `FavoritesStore`: add, idempotent add, insertion order, remove, remove then
   re-add appends, survives a new store on the same `UserDefaults` suite,
-  `removeAll`.
+  `removeAll`; added after the second review: a damaged saved entry is
+  skipped without losing the others, a repeated id loads once, unreadable
+  data starts empty and saving works again.
+- `AppCoordinator` (added after the second review): the reset flag clears
+  favorites and the breed filter before any screen exists; without it both
+  are kept.
 - `DiscoveryViewModel`: starts in loading; success -> loaded cat; failure ->
   failed; retry uses the same service and succeeds; a second `next()` while
   one is pending does not call the service again; favorite saves once.
@@ -194,3 +199,6 @@ asks for Xcode 26.3. I run the command unchanged on 26.6 and rely on CI for
   visible in the `loading` scenario, as the contract intends. Hiding next and
   favorite while loading is still required: a visible disabled button is
   reported as hittable.
+- Largest accessibility text sizes on Favorites: the Remove button first kept
+  its width and squeezed the name ("Mil/o"). It now moves under the name at
+  accessibility sizes, like the discovery button rows.
