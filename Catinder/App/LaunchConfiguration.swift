@@ -28,4 +28,13 @@ struct LaunchConfiguration {
     func makeCatService() -> CatService {
         FixtureCatService(failFirst: failsFirstRequest)
     }
+
+    // With CATINDER_RESET=1: no favorites, and the breed filter back to "all".
+    // Without it nothing is cleared, so a plain relaunch keeps everything.
+    // Called by AppCoordinator before any screen exists.
+    func applyReset(favoritesStore: FavoritesStore, breedFilterStore: BreedFilterStore) {
+        guard resetsFavorites else { return }
+        favoritesStore.removeAll()
+        breedFilterStore.reset()
+    }
 }

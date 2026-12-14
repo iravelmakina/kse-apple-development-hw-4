@@ -10,12 +10,8 @@ final class AppCoordinator {
         self.window = window
         let favoritesStore = FavoritesStore(defaults: defaults)
         let breedFilterStore = BreedFilterStore(defaults: defaults)
-        // Reset happens before any screen exists, and only when asked for:
-        // no favorites, and the breed filter back to "all".
-        if configuration.resetsFavorites {
-            favoritesStore.removeAll()
-            breedFilterStore.reset()
-        }
+        // Reset happens before any screen exists, and only when asked for.
+        configuration.applyReset(favoritesStore: favoritesStore, breedFilterStore: breedFilterStore)
         screenFactory = ScreenFactory(
             catService: configuration.makeCatService(),
             favoritesStore: favoritesStore,
