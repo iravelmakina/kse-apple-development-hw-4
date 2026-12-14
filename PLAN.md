@@ -171,11 +171,17 @@ asks for Xcode 26.3. I run the command unchanged on 26.6 and rely on CI for
   generous `waitForExistence` timeouts and the suite will be slower.
 - Xcode 26.6 locally vs 26.3 in the README/CI.
 - Time: HW5 is due 13 Dec. Bonus only if the base is green.
-- Known limitation (bonus): picking a breed while a request is pending waits
-  for that request to finish, then asks for the new breed. In the `loading`
-  scenario that means up to two 30-second waits. Allowed by the contract (one
-  request at a time); cancelling the pending request would be faster but adds
-  more state to get right.
+- Picking a breed while a request is pending (bonus): first built as "wait for
+  that request, drop its result, then ask for the new breed". A later review
+  showed that this loses data, not just time: the fixture counts the dropped
+  request, so the old filter skips a cat (switch to tabby during the first
+  request, back to all later: luna instead of milo) and, in `fail-first`, the
+  failure is used up without ever being shown. Fixed: the pending request is
+  cancelled. `FixtureCatService` stops in its `Task.sleep` before it counts
+  anything, and the request for the selected breed starts once the cancelled
+  one has stopped, so there is still one request at a time. A cancelled
+  request is never shown as an error. Covered by three unit tests that use the
+  real fixture.
 - Tapping the breed that is already selected (when nothing is loading) asks
   for that breed's next cat, because the contract says selecting a filter
   requests a cat.

@@ -52,7 +52,9 @@ would need network to resolve, and grading runs without network). The app target
   controller with dependencies injected). `SceneDelegate` only starts the coordinator.
 - `Discovery/` — `DiscoveryViewModel` owns the logic: state `loading` / `loaded(Cat)` / `failed`,
   one request at a time (a kept `Task`), next and retry ask the same service with the active breed
-  filter, favorite saves the shown cat once. It tells the view about changes through an `onChange`
+  filter, favorite saves the shown cat once. Selecting another breed while a request is pending
+  cancels it (the fixture stops before counting a cat or the fail-first failure) and requests the
+  selected breed once it has stopped. It tells the view about changes through an `onChange`
   closure. `DiscoveryViewController` only renders, inside a scroll view; next and favorite are
   **hidden** while loading (XCUITest reports a visible disabled button as hittable).
   `BreedFilter` + `BreedFilterStore` + `BreedFilterBar` are the bonus filter.
@@ -75,9 +77,10 @@ Graded identifiers: `cat.loading`, `cat.image`, `cat.name` (value = cat id), `ca
 
 ## Current state
 
-Base and breed-filter bonus complete. 41 tests pass (29 unit, 12 UI, including 2 starter tests).
-Reviewed by three independent reviewer agents (one also ran its own 19-test grader-style suite);
-their findings are fixed and recorded in `AGENT_WORKLOG.md`.
+Base and breed-filter bonus complete. 44 tests pass (32 unit, 12 UI, including 2 starter tests).
+Reviewed by three independent reviewer agents (one also ran its own 19-test grader-style suite),
+then by five more (one simulated the staff grader with its own `HW4GradingTests`); their findings
+are fixed or recorded in `AGENT_WORKLOG.md`.
 
 ## Tests
 
