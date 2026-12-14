@@ -7,13 +7,21 @@ import XCTest
 @MainActor
 final class LaunchResetTests: XCTestCase {
     private let suiteName = "CatinderTests.LaunchReset"
-    private var defaults: UserDefaults!
+    // Not a stored property: on CI (Xcode 26.3, iOS 26.2 simulator) every test that read a
+    // stored `UserDefaults!` property crashed ("pointer being freed was not allocated"),
+    // while classes that create UserDefaults locally passed. Each access makes a new handle
+    // to the same suite.
+    private var defaults: UserDefaults {
+        guard let defaults = UserDefaults(suiteName: suiteName) else {
+            preconditionFailure("invalid UserDefaults suite name \(suiteName)")
+        }
+        return defaults
+    }
 
     private let milo = FixtureCatService.cats[0]
 
-    override func setUp() async throws {
-        try await super.setUp()
-        defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+    override func setUpWithError() throws {
+        try super.setUpWithError()
         defaults.removePersistentDomain(forName: suiteName)
         // Saved state from an earlier launch.
         FavoritesStore(defaults: defaults).add(milo)
