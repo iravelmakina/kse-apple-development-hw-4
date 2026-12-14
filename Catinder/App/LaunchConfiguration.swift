@@ -2,7 +2,7 @@ import Foundation
 
 // What the launch environment asks for. The grader and my UI tests set these
 // variables; a normal launch has none of them and still works offline.
-struct LaunchConfiguration: Equatable {
+struct LaunchConfiguration {
     enum Scenario: String {
         case success
         case loading

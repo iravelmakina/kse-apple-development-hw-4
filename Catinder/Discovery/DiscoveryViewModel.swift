@@ -37,6 +37,11 @@ final class DiscoveryViewModel {
         breedFilter = breedFilterStore.filter
     }
 
+    // If the screen goes away, stop its request instead of letting it run on.
+    deinit {
+        currentRequest?.cancel()
+    }
+
     var displayedCat: Cat? {
         if case .loaded(let cat) = state {
             return cat

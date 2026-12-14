@@ -26,6 +26,15 @@ final class FavoriteCell: UITableViewCell {
         return label
     }()
 
+    // Icon and text on the left, Remove on the right; at accessibility text
+    // sizes Remove moves under the text so the name is not broken mid-word.
+    private let rowStack: UIStackView = {
+        let stackView = UIStackView()
+        stackView.spacing = 12
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        return stackView
+    }()
+
     private let removeButton: UIButton = {
         var configuration = UIButton.Configuration.bordered()
         configuration.title = "Remove"
@@ -36,6 +45,10 @@ final class FavoriteCell: UITableViewCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         selectionStyle = .none
         setupLayout()
+        updateStackAxis()
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (cell: FavoriteCell, _) in
+            cell.updateStackAxis()
+        }
         removeButton.addAction(UIAction { [weak self] _ in
             self?.onRemove?()
         }, for: .touchUpInside)
@@ -73,14 +86,16 @@ final class FavoriteCell: UITableViewCell {
         textStack.axis = .vertical
         textStack.spacing = 2
 
-        let rowStack = UIStackView(arrangedSubviews: [iconView, textStack, removeButton])
-        rowStack.axis = .horizontal
-        rowStack.alignment = .center
-        rowStack.spacing = 12
-        rowStack.translatesAutoresizingMaskIntoConstraints = false
+        let infoStack = UIStackView(arrangedSubviews: [iconView, textStack])
+        infoStack.axis = .horizontal
+        infoStack.alignment = .center
+        infoStack.spacing = 12
+
+        rowStack.addArrangedSubview(infoStack)
+        rowStack.addArrangedSubview(removeButton)
         contentView.addSubview(rowStack)
 
-        // The button keeps its size; the text takes the remaining width.
+        // Side by side, the button keeps its size; the text takes the remaining width.
         removeButton.setContentHuggingPriority(.required, for: .horizontal)
         removeButton.setContentCompressionResistancePriority(.required, for: .horizontal)
 
@@ -93,6 +108,12 @@ final class FavoriteCell: UITableViewCell {
             iconView.widthAnchor.constraint(equalToConstant: 40),
             iconView.heightAnchor.constraint(equalToConstant: 40)
         ])
+    }
+
+    private func updateStackAxis() {
+        let isLargeText = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        rowStack.axis = isLargeText ? .vertical : .horizontal
+        rowStack.alignment = isLargeText ? .leading : .center
     }
 
     private static func makeLabel(textStyle: UIFont.TextStyle) -> UILabel {

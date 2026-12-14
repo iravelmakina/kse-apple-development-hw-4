@@ -24,21 +24,30 @@ final class BreedFilterUITests: CatinderUITestCase {
         XCTAssertEqual(selection(in: app), "all")
     }
 
+    // Each step expects a cat different from the one on screen, so a wait can
+    // only pass once the new request has answered. Only "siamese, next" keeps
+    // luna (the fixture has one Siamese); there the point is that next keeps
+    // the filter: a next without it would show the next any-breed cat, leo.
     func testTabbyCyclesMiloLeoMiloAndSiameseCyclesLuna() {
         let app = launchCatinder(scenario: "success")
-        waitForCat("milo", in: app)
+        waitForCat("milo", in: app)            // all: 1st
+        app.buttons["cat.next"].tap()
+        waitForCat("luna", in: app)            // all: 2nd
 
         app.buttons["breed.tabby"].tap()
-        waitForCat("milo", in: app)
+        waitForCat("milo", in: app)            // tabby: 1st
         app.buttons["cat.next"].tap()
-        waitForCat("leo", in: app)
+        waitForCat("leo", in: app)             // tabby: 2nd
         app.buttons["cat.next"].tap()
-        waitForCat("milo", in: app)
+        waitForCat("milo", in: app)            // tabby: 3rd, cycles
 
         app.buttons["breed.siamese"].tap()
-        waitForCat("luna", in: app)
+        waitForCat("luna", in: app)            // siamese: 1st
         app.buttons["cat.next"].tap()
-        waitForCat("luna", in: app)
+        waitForCat("luna", in: app)            // siamese: 2nd, still luna
+
+        app.buttons["breed.all"].tap()
+        waitForCat("leo", in: app)             // all: 3rd, its own sequence went on
     }
 
     func testFilterSurvivesRelaunchAndResetRestoresAll() {

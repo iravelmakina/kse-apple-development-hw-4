@@ -73,4 +73,36 @@ final class FavoritesStoreTests: XCTestCase {
         XCTAssertEqual(store.favorites, [])
         XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [])
     }
+
+    // MARK: Damaged saved data
+
+    private func json(_ cat: Cat) throws -> String {
+        try XCTUnwrap(String(data: JSONEncoder().encode(cat), encoding: .utf8))
+    }
+
+    private func saveRaw(_ text: String) {
+        defaults.set(Data(text.utf8), forKey: "favoriteCats")
+    }
+
+    func testOneDamagedSavedCatDoesNotLoseTheOthers() throws {
+        saveRaw("[\(try json(milo)), {\"id\": 5}, \(try json(leo))]")
+
+        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [milo, leo])
+    }
+
+    func testDuplicateSavedIDsLoadOnceInFirstOrder() throws {
+        saveRaw("[\(try json(milo)), \(try json(luna)), \(try json(milo))]")
+
+        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [milo, luna])
+    }
+
+    func testUnreadableSavedDataStartsEmptyAndSavingWorksAgain() {
+        saveRaw("not json")
+
+        let store = FavoritesStore(defaults: defaults)
+        XCTAssertEqual(store.favorites, [])
+        store.add(milo)
+
+        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [milo])
+    }
 }

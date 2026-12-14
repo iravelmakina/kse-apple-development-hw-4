@@ -81,6 +81,9 @@ extension FavoritesViewController: UITableViewDataSource {
             withIdentifier: FavoriteCell.reuseIdentifier,
             for: indexPath
         ) as? FavoriteCell else {
+            // Only FavoriteCell is registered, so this cannot happen; stop in debug
+            // builds if it ever does, instead of silently showing an empty row.
+            assertionFailure("Expected a FavoriteCell")
             return UITableViewCell()
         }
         let cat = viewModel.favorites[indexPath.row]

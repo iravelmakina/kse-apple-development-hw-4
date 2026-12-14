@@ -42,11 +42,27 @@ final class FavoritesStore {
         defaults.set(data, forKey: Self.storageKey)
     }
 
+    // Reads the saved list cat by cat: a damaged entry is skipped instead of
+    // losing the whole list, and an id saved twice is kept once, first position.
+    // Data that is not a JSON array at all gives an empty list.
     private static func load(from defaults: UserDefaults) -> [Cat] {
         guard let data = defaults.data(forKey: storageKey),
-              let cats = try? JSONDecoder().decode([Cat].self, from: data) else {
+              let entries = try? JSONDecoder().decode([SavedEntry].self, from: data) else {
             return []
         }
+        var cats: [Cat] = []
+        for case let cat? in entries.map(\.cat) where !cats.contains(where: { $0.id == cat.id }) {
+            cats.append(cat)
+        }
         return cats
+    }
+
+    // One element of the saved array: the cat, or nil if that element is damaged.
+    private struct SavedEntry: Decodable {
+        let cat: Cat?
+
+        init(from decoder: Decoder) throws {
+            cat = try? Cat(from: decoder)
+        }
     }
 }
