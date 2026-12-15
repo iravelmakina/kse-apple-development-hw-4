@@ -1,6 +1,9 @@
 import XCTest
 @testable import Catinder
 
+// Test methods are `async` on purpose: on CI (Xcode 26.3, iOS 26.2 simulator)
+// synchronous tests in a @MainActor test class crashed the host app with
+// "malloc: pointer being freed was not allocated"; async ones run normally.
 @MainActor
 final class FavoritesViewModelTests: XCTestCase {
     private let suiteName = "CatinderTests.FavoritesViewModel"
@@ -16,7 +19,7 @@ final class FavoritesViewModelTests: XCTestCase {
         store = FavoritesStore(defaults: defaults)
     }
 
-    func testShowsWhatTheStoreHasInOrder() {
+    func testShowsWhatTheStoreHasInOrder() async {
         let viewModel = FavoritesViewModel(favoritesStore: store)
         XCTAssertTrue(viewModel.isEmpty)
 
@@ -28,7 +31,7 @@ final class FavoritesViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.favorites.map(\.id), ["luna", "milo"])
     }
 
-    func testRemoveUpdatesStoreAndNotifies() {
+    func testRemoveUpdatesStoreAndNotifies() async {
         store.add(milo)
         store.add(luna)
         let viewModel = FavoritesViewModel(favoritesStore: store)
