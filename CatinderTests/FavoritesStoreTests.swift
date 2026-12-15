@@ -5,32 +5,36 @@ import XCTest
 final class FavoritesStoreTests: XCTestCase {
     // A separate UserDefaults suite, emptied before every test.
     private let suiteName = "CatinderTests.FavoritesStore"
-    // Not a stored property: on CI (Xcode 26.3, iOS 26.2 simulator) every test that read a
-    // stored `UserDefaults!` property crashed ("pointer being freed was not allocated"),
-    // while classes that create UserDefaults locally passed. Each access makes a new handle
-    // to the same suite.
-    private var defaults: UserDefaults {
-        guard let defaults = UserDefaults(suiteName: suiteName) else {
-            preconditionFailure("invalid UserDefaults suite name \(suiteName)")
-        }
-        return defaults
+    private var defaults: UserDefaults!
+
+    // Every store a test creates is kept here until the test case object goes
+    // away. On CI (Xcode 26.3, iOS 26.2) the unit test process crashed whenever
+    // a test created a store and released it in the middle of the test; test
+    // classes that keep their objects until the end (DiscoveryViewModelTests)
+    // passed. Locally (Xcode 26.6, iOS 26.5) both ways pass.
+    private var keptAlive: [AnyObject] = []
+
+    private func keep<Object: AnyObject>(_ object: Object) -> Object {
+        keptAlive.append(object)
+        return object
     }
 
     private let milo = FixtureCatService.cats[0]
     private let luna = FixtureCatService.cats[1]
     private let leo = FixtureCatService.cats[2]
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    override func setUp() async throws {
+        try await super.setUp()
+        defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         defaults.removePersistentDomain(forName: suiteName)
     }
 
     func testStartsEmpty() {
-        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [])
+        XCTAssertEqual(keep(FavoritesStore(defaults: defaults)).favorites, [])
     }
 
     func testAddKeepsInsertionOrder() {
-        let store = FavoritesStore(defaults: defaults)
+        let store = keep(FavoritesStore(defaults: defaults))
 
         store.add(luna)
         store.add(milo)
@@ -40,7 +44,7 @@ final class FavoritesStoreTests: XCTestCase {
     }
 
     func testAddingSameCatTwiceSavesItOnce() {
-        let store = FavoritesStore(defaults: defaults)
+        let store = keep(FavoritesStore(defaults: defaults))
 
         store.add(milo)
         store.add(milo)
@@ -49,7 +53,7 @@ final class FavoritesStoreTests: XCTestCase {
     }
 
     func testRemoveThenAddAgainAppendsAtTheEnd() {
-        let store = FavoritesStore(defaults: defaults)
+        let store = keep(FavoritesStore(defaults: defaults))
         store.add(milo)
         store.add(luna)
 
@@ -61,25 +65,25 @@ final class FavoritesStoreTests: XCTestCase {
     }
 
     func testFavoritesSurviveANewStore() {
-        let store = FavoritesStore(defaults: defaults)
+        let store = keep(FavoritesStore(defaults: defaults))
         store.add(leo)
         store.add(luna)
         store.remove(id: "leo")
 
         // A new store on the same UserDefaults is what a relaunch looks like.
-        let reloaded = FavoritesStore(defaults: defaults)
+        let reloaded = keep(FavoritesStore(defaults: defaults))
 
         XCTAssertEqual(reloaded.favorites, [luna])
     }
 
     func testRemoveAllClearsSavedFavorites() {
-        let store = FavoritesStore(defaults: defaults)
+        let store = keep(FavoritesStore(defaults: defaults))
         store.add(milo)
 
         store.removeAll()
 
         XCTAssertEqual(store.favorites, [])
-        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [])
+        XCTAssertEqual(keep(FavoritesStore(defaults: defaults)).favorites, [])
     }
 
     // MARK: Damaged saved data
@@ -95,22 +99,22 @@ final class FavoritesStoreTests: XCTestCase {
     func testOneDamagedSavedCatDoesNotLoseTheOthers() throws {
         saveRaw("[\(try json(milo)), {\"id\": 5}, \(try json(leo))]")
 
-        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [milo, leo])
+        XCTAssertEqual(keep(FavoritesStore(defaults: defaults)).favorites, [milo, leo])
     }
 
     func testDuplicateSavedIDsLoadOnceInFirstOrder() throws {
         saveRaw("[\(try json(milo)), \(try json(luna)), \(try json(milo))]")
 
-        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [milo, luna])
+        XCTAssertEqual(keep(FavoritesStore(defaults: defaults)).favorites, [milo, luna])
     }
 
     func testUnreadableSavedDataStartsEmptyAndSavingWorksAgain() {
         saveRaw("not json")
 
-        let store = FavoritesStore(defaults: defaults)
+        let store = keep(FavoritesStore(defaults: defaults))
         XCTAssertEqual(store.favorites, [])
         store.add(milo)
 
-        XCTAssertEqual(FavoritesStore(defaults: defaults).favorites, [milo])
+        XCTAssertEqual(keep(FavoritesStore(defaults: defaults)).favorites, [milo])
     }
 }

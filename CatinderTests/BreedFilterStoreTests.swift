@@ -4,19 +4,23 @@ import XCTest
 @MainActor
 final class BreedFilterStoreTests: XCTestCase {
     private let suiteName = "CatinderTests.BreedFilterStore"
-    // Not a stored property: on CI (Xcode 26.3, iOS 26.2 simulator) every test that read a
-    // stored `UserDefaults!` property crashed ("pointer being freed was not allocated"),
-    // while classes that create UserDefaults locally passed. Each access makes a new handle
-    // to the same suite.
-    private var defaults: UserDefaults {
-        guard let defaults = UserDefaults(suiteName: suiteName) else {
-            preconditionFailure("invalid UserDefaults suite name \(suiteName)")
-        }
-        return defaults
+    private var defaults: UserDefaults!
+
+    // Every store a test creates is kept here until the test case object goes
+    // away. On CI (Xcode 26.3, iOS 26.2) the unit test process crashed whenever
+    // a test created a store and released it in the middle of the test; test
+    // classes that keep their objects until the end (DiscoveryViewModelTests)
+    // passed. Locally (Xcode 26.6, iOS 26.5) both ways pass.
+    private var keptAlive: [AnyObject] = []
+
+    private func keep<Object: AnyObject>(_ object: Object) -> Object {
+        keptAlive.append(object)
+        return object
     }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    override func setUp() async throws {
+        try await super.setUp()
+        defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         defaults.removePersistentDomain(forName: suiteName)
     }
 
@@ -27,21 +31,21 @@ final class BreedFilterStoreTests: XCTestCase {
     }
 
     func testDefaultsToAll() {
-        XCTAssertEqual(BreedFilterStore(defaults: defaults).filter, .all)
+        XCTAssertEqual(keep(BreedFilterStore(defaults: defaults)).filter, .all)
     }
 
     func testSavedFilterSurvivesANewStore() {
-        BreedFilterStore(defaults: defaults).filter = .siamese
+        keep(BreedFilterStore(defaults: defaults)).filter = .siamese
 
-        XCTAssertEqual(BreedFilterStore(defaults: defaults).filter, .siamese)
+        XCTAssertEqual(keep(BreedFilterStore(defaults: defaults)).filter, .siamese)
     }
 
     func testResetRestoresAll() {
-        let store = BreedFilterStore(defaults: defaults)
+        let store = keep(BreedFilterStore(defaults: defaults))
         store.filter = .tabby
 
         store.reset()
 
-        XCTAssertEqual(BreedFilterStore(defaults: defaults).filter, .all)
+        XCTAssertEqual(keep(BreedFilterStore(defaults: defaults)).filter, .all)
     }
 }
