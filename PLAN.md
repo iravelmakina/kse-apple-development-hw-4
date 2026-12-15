@@ -159,8 +159,10 @@ xcodebuild -project Catinder.xcodeproj -scheme Catinder -destination 'platform=i
 ```
 
 Local machine has Xcode 26.6 with the iOS 26.5 simulator runtime; the README
-asks for Xcode 26.3. I run the command unchanged on 26.6 and rely on CI for
-26.3. A local pass is not CI evidence.
+asks for Xcode 26.3. I run the command unchanged on 26.6; CI runs it on 26.3
+(iOS 26.2 simulator) and passed on 2b3d6e9 after the test methods were made
+`async` (synchronous tests crashed there; see AGENT_WORKLOG). A local pass is
+not CI evidence.
 
 ## Risks
 
