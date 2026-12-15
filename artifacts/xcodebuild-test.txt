@@ -1,71 +1,71 @@
 # xcodebuild test — Catinder (HW4)
-# date: 2026-12-15 02:00:12 CET
-# commit: d153a9c (the run used this exact tree; it was committed right after the run)
+# date: 2026-12-15 02:25:46 CET
+# commit: 85ed062 (the run used this exact tree; it was committed right after the run)
 # toolchain: Xcode 26.6 Build version 17F113 
 # simulator: iPhone 17, iOS 26.5
 # exit code: 0
 # command: xcodebuild -project Catinder.xcodeproj -scheme Catinder -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath /tmp/catinder-derived -parallel-testing-enabled NO test
 # note: build output omitted; only lines matching grep -E "^Test Suite|^Test Case|Executed [0-9]+ test|\*\* TEST" are kept, unchanged
 
-Test Suite 'All tests' started at 2026-12-15 02:00:12.787.
-Test Suite 'CatinderUITests.xctest' started at 2026-12-15 02:00:12.787.
-Test Suite 'BreedFilterUITests' started at 2026-12-15 02:00:12.787.
+Test Suite 'All tests' started at 2026-12-15 02:25:46.622.
+Test Suite 'CatinderUITests.xctest' started at 2026-12-15 02:25:46.623.
+Test Suite 'BreedFilterUITests' started at 2026-12-15 02:25:46.623.
 Test Case '-[CatinderUITests.BreedFilterUITests testFilterSurvivesRelaunchAndResetRestoresAll]' started.
-Test Case '-[CatinderUITests.BreedFilterUITests testFilterSurvivesRelaunchAndResetRestoresAll]' passed (15.373 seconds).
+Test Case '-[CatinderUITests.BreedFilterUITests testFilterSurvivesRelaunchAndResetRestoresAll]' passed (15.369 seconds).
 Test Case '-[CatinderUITests.BreedFilterUITests testSwitchingFiltersKeepsFavoritesAndFilteredCatCanBeSavedAndRemoved]' started.
-Test Case '-[CatinderUITests.BreedFilterUITests testSwitchingFiltersKeepsFavoritesAndFilteredCatCanBeSavedAndRemoved]' passed (12.958 seconds).
+Test Case '-[CatinderUITests.BreedFilterUITests testSwitchingFiltersKeepsFavoritesAndFilteredCatCanBeSavedAndRemoved]' passed (12.855 seconds).
 Test Case '-[CatinderUITests.BreedFilterUITests testTabbyCyclesMiloLeoMiloAndSiameseCyclesLuna]' started.
-Test Case '-[CatinderUITests.BreedFilterUITests testTabbyCyclesMiloLeoMiloAndSiameseCyclesLuna]' passed (14.435 seconds).
+Test Case '-[CatinderUITests.BreedFilterUITests testTabbyCyclesMiloLeoMiloAndSiameseCyclesLuna]' passed (14.475 seconds).
 Test Case '-[CatinderUITests.BreedFilterUITests testThreeControlsSelectTheFilters]' started.
-Test Case '-[CatinderUITests.BreedFilterUITests testThreeControlsSelectTheFilters]' passed (5.567 seconds).
-Test Suite 'BreedFilterUITests' passed at 2026-12-15 02:01:01.123.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 48.332 (48.336) seconds
-Test Suite 'CatinderUITests' started at 2026-12-15 02:01:01.124.
+Test Case '-[CatinderUITests.BreedFilterUITests testThreeControlsSelectTheFilters]' passed (5.558 seconds).
+Test Suite 'BreedFilterUITests' passed at 2026-12-15 02:26:34.882.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 48.256 (48.260) seconds
+Test Suite 'CatinderUITests' started at 2026-12-15 02:26:34.884.
 Test Case '-[CatinderUITests.CatinderUITests testStarterApplicationLaunches]' started.
-Test Case '-[CatinderUITests.CatinderUITests testStarterApplicationLaunches]' passed (3.213 seconds).
-Test Suite 'CatinderUITests' passed at 2026-12-15 02:01:04.339.
-	 Executed 1 test, with 0 failures (0 unexpected) in 3.213 (3.215) seconds
-Test Suite 'DiscoveryUITests' started at 2026-12-15 02:01:04.339.
+Test Case '-[CatinderUITests.CatinderUITests testStarterApplicationLaunches]' passed (3.246 seconds).
+Test Suite 'CatinderUITests' passed at 2026-12-15 02:26:38.131.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.246 (3.247) seconds
+Test Suite 'DiscoveryUITests' started at 2026-12-15 02:26:38.131.
 Test Case '-[CatinderUITests.DiscoveryUITests testFailFirstShowsErrorAndRetryShowsMilo]' started.
-Test Case '-[CatinderUITests.DiscoveryUITests testFailFirstShowsErrorAndRetryShowsMilo]' passed (7.166 seconds).
+Test Case '-[CatinderUITests.DiscoveryUITests testFailFirstShowsErrorAndRetryShowsMilo]' passed (7.157 seconds).
 Test Case '-[CatinderUITests.DiscoveryUITests testFirstCatIsMiloWithImage]' started.
-Test Case '-[CatinderUITests.DiscoveryUITests testFirstCatIsMiloWithImage]' passed (4.361 seconds).
+Test Case '-[CatinderUITests.DiscoveryUITests testFirstCatIsMiloWithImage]' passed (4.389 seconds).
 Test Case '-[CatinderUITests.DiscoveryUITests testLoadingHidesTheCatAndItsActions]' started.
-Test Case '-[CatinderUITests.DiscoveryUITests testLoadingHidesTheCatAndItsActions]' passed (12.096 seconds).
+Test Case '-[CatinderUITests.DiscoveryUITests testLoadingHidesTheCatAndItsActions]' passed (12.142 seconds).
 Test Case '-[CatinderUITests.DiscoveryUITests testNextShowsLunaLeoThenMilo]' started.
-Test Case '-[CatinderUITests.DiscoveryUITests testNextShowsLunaLeoThenMilo]' passed (8.601 seconds).
-Test Suite 'DiscoveryUITests' passed at 2026-12-15 02:01:36.568.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 32.224 (32.228) seconds
-Test Suite 'FavoritesUITests' started at 2026-12-15 02:01:36.569.
+Test Case '-[CatinderUITests.DiscoveryUITests testNextShowsLunaLeoThenMilo]' passed (8.640 seconds).
+Test Suite 'DiscoveryUITests' passed at 2026-12-15 02:27:10.463.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 32.327 (32.332) seconds
+Test Suite 'FavoritesUITests' started at 2026-12-15 02:27:10.464.
 Test Case '-[CatinderUITests.FavoritesUITests testEmptyStateAddIdempotentOrderRemoveAndReAdd]' started.
-Test Case '-[CatinderUITests.FavoritesUITests testEmptyStateAddIdempotentOrderRemoveAndReAdd]' passed (23.046 seconds).
+Test Case '-[CatinderUITests.FavoritesUITests testEmptyStateAddIdempotentOrderRemoveAndReAdd]' passed (23.262 seconds).
 Test Case '-[CatinderUITests.FavoritesUITests testFavoritesSurviveRelaunchAndRemovedStayRemoved]' started.
-Test Case '-[CatinderUITests.FavoritesUITests testFavoritesSurviveRelaunchAndRemovedStayRemoved]' passed (24.790 seconds).
-Test Suite 'FavoritesUITests' passed at 2026-12-15 02:02:24.406.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 47.836 (47.838) seconds
-Test Suite 'NavigationUITests' started at 2026-12-15 02:02:24.408.
+Test Case '-[CatinderUITests.FavoritesUITests testFavoritesSurviveRelaunchAndRemovedStayRemoved]' passed (24.612 seconds).
+Test Suite 'FavoritesUITests' passed at 2026-12-15 02:27:58.340.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 47.874 (47.876) seconds
+Test Suite 'NavigationUITests' started at 2026-12-15 02:27:58.341.
 Test Case '-[CatinderUITests.NavigationUITests testLaunchSelectsDiscoveryAndTabsSwitchScreens]' started.
-Test Case '-[CatinderUITests.NavigationUITests testLaunchSelectsDiscoveryAndTabsSwitchScreens]' passed (10.117 seconds).
-Test Suite 'NavigationUITests' passed at 2026-12-15 02:02:34.526.
-	 Executed 1 test, with 0 failures (0 unexpected) in 10.117 (10.118) seconds
-Test Suite 'CatinderUITests.xctest' passed at 2026-12-15 02:02:34.527.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 141.722 (141.740) seconds
-Test Suite 'All tests' passed at 2026-12-15 02:02:34.528.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 141.722 (141.741) seconds
-Test Suite 'All tests' started at 2026-12-15 02:02:35.438.
-Test Suite 'CatinderTests.xctest' started at 2026-12-15 02:02:35.438.
-Test Suite 'BreedFilterStoreTests' started at 2026-12-15 02:02:35.438.
+Test Case '-[CatinderUITests.NavigationUITests testLaunchSelectsDiscoveryAndTabsSwitchScreens]' passed (10.041 seconds).
+Test Suite 'NavigationUITests' passed at 2026-12-15 02:28:08.383.
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.041 (10.042) seconds
+Test Suite 'CatinderUITests.xctest' passed at 2026-12-15 02:28:08.383.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 141.743 (141.761) seconds
+Test Suite 'All tests' passed at 2026-12-15 02:28:08.384.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 141.743 (141.762) seconds
+Test Suite 'All tests' started at 2026-12-15 02:28:09.280.
+Test Suite 'CatinderTests.xctest' started at 2026-12-15 02:28:09.281.
+Test Suite 'BreedFilterStoreTests' started at 2026-12-15 02:28:09.281.
 Test Case '-[CatinderTests.BreedFilterStoreTests testDefaultsToAll]' started.
 Test Case '-[CatinderTests.BreedFilterStoreTests testDefaultsToAll]' passed (0.002 seconds).
 Test Case '-[CatinderTests.BreedFilterStoreTests testFiltersMapToServiceBreedIDs]' started.
-Test Case '-[CatinderTests.BreedFilterStoreTests testFiltersMapToServiceBreedIDs]' passed (0.001 seconds).
+Test Case '-[CatinderTests.BreedFilterStoreTests testFiltersMapToServiceBreedIDs]' passed (0.000 seconds).
 Test Case '-[CatinderTests.BreedFilterStoreTests testResetRestoresAll]' started.
 Test Case '-[CatinderTests.BreedFilterStoreTests testResetRestoresAll]' passed (0.001 seconds).
 Test Case '-[CatinderTests.BreedFilterStoreTests testSavedFilterSurvivesANewStore]' started.
 Test Case '-[CatinderTests.BreedFilterStoreTests testSavedFilterSurvivesANewStore]' passed (0.001 seconds).
-Test Suite 'BreedFilterStoreTests' passed at 2026-12-15 02:02:35.444.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
-Test Suite 'DiscoveryViewModelTests' started at 2026-12-15 02:02:35.444.
+Test Suite 'BreedFilterStoreTests' passed at 2026-12-15 02:28:09.286.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'DiscoveryViewModelTests' started at 2026-12-15 02:28:09.287.
 Test Case '-[CatinderTests.DiscoveryViewModelTests testAllRequestsUseTheActiveFilter]' started.
 Test Case '-[CatinderTests.DiscoveryViewModelTests testAllRequestsUseTheActiveFilter]' passed (0.002 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testFailureShowsErrorAndRetryAsksTheSameService]' started.
@@ -77,7 +77,7 @@ Test Case '-[CatinderTests.DiscoveryViewModelTests testFirstRequestShowsLoadingT
 Test Case '-[CatinderTests.DiscoveryViewModelTests testNextReplacesTheDisplayedCat]' started.
 Test Case '-[CatinderTests.DiscoveryViewModelTests testNextReplacesTheDisplayedCat]' passed (0.001 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testOnChangeRunsForLoadingAndForTheResult]' started.
-Test Case '-[CatinderTests.DiscoveryViewModelTests testOnChangeRunsForLoadingAndForTheResult]' passed (0.001 seconds).
+Test Case '-[CatinderTests.DiscoveryViewModelTests testOnChangeRunsForLoadingAndForTheResult]' passed (0.000 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testOnlyOneRequestAtATime]' started.
 Test Case '-[CatinderTests.DiscoveryViewModelTests testOnlyOneRequestAtATime]' passed (0.001 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testReselectingTheSameFilterWhileLoadingKeepsTheResult]' started.
@@ -87,70 +87,70 @@ Test Case '-[CatinderTests.DiscoveryViewModelTests testSavedFilterIsUsedForTheFi
 Test Case '-[CatinderTests.DiscoveryViewModelTests testSelectingWhileLoadingRequestsTheNewFilterAfterwards]' started.
 Test Case '-[CatinderTests.DiscoveryViewModelTests testSelectingWhileLoadingRequestsTheNewFilterAfterwards]' passed (0.001 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingAwayAndBackDuringARequestShowsTheCatNotAnError]' started.
-Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingAwayAndBackDuringARequestShowsTheCatNotAnError]' passed (1.004 seconds).
+Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingAwayAndBackDuringARequestShowsTheCatNotAnError]' passed (1.053 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingDuringARequestDoesNotSkipACatOfTheOldFilter]' started.
-Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingDuringARequestDoesNotSkipACatOfTheOldFilter]' passed (2.044 seconds).
+Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingDuringARequestDoesNotSkipACatOfTheOldFilter]' passed (2.038 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingDuringTheFailFirstRequestStillShowsTheFailure]' started.
-Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingDuringTheFailFirstRequestStillShowsTheFailure]' passed (2.027 seconds).
+Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingDuringTheFailFirstRequestStillShowsTheFailure]' passed (2.031 seconds).
 Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingFiltersKeepsFavorites]' started.
-Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingFiltersKeepsFavorites]' passed (0.005 seconds).
-Test Suite 'DiscoveryViewModelTests' passed at 2026-12-15 02:02:40.538.
-	 Executed 14 tests, with 0 failures (0 unexpected) in 5.090 (5.095) seconds
-Test Suite 'FavoritesStoreTests' started at 2026-12-15 02:02:40.539.
+Test Case '-[CatinderTests.DiscoveryViewModelTests testSwitchingFiltersKeepsFavorites]' passed (0.006 seconds).
+Test Suite 'DiscoveryViewModelTests' passed at 2026-12-15 02:28:14.430.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 5.138 (5.144) seconds
+Test Suite 'FavoritesStoreTests' started at 2026-12-15 02:28:14.431.
 Test Case '-[CatinderTests.FavoritesStoreTests testAddingSameCatTwiceSavesItOnce]' started.
-Test Case '-[CatinderTests.FavoritesStoreTests testAddingSameCatTwiceSavesItOnce]' passed (0.003 seconds).
+Test Case '-[CatinderTests.FavoritesStoreTests testAddingSameCatTwiceSavesItOnce]' passed (0.004 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testAddKeepsInsertionOrder]' started.
-Test Case '-[CatinderTests.FavoritesStoreTests testAddKeepsInsertionOrder]' passed (0.002 seconds).
+Test Case '-[CatinderTests.FavoritesStoreTests testAddKeepsInsertionOrder]' passed (0.003 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testDuplicateSavedIDsLoadOnceInFirstOrder]' started.
 Test Case '-[CatinderTests.FavoritesStoreTests testDuplicateSavedIDsLoadOnceInFirstOrder]' passed (0.002 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testFavoritesSurviveANewStore]' started.
-Test Case '-[CatinderTests.FavoritesStoreTests testFavoritesSurviveANewStore]' passed (0.002 seconds).
+Test Case '-[CatinderTests.FavoritesStoreTests testFavoritesSurviveANewStore]' passed (0.003 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testOneDamagedSavedCatDoesNotLoseTheOthers]' started.
-Test Case '-[CatinderTests.FavoritesStoreTests testOneDamagedSavedCatDoesNotLoseTheOthers]' passed (0.001 seconds).
+Test Case '-[CatinderTests.FavoritesStoreTests testOneDamagedSavedCatDoesNotLoseTheOthers]' passed (0.002 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testRemoveAllClearsSavedFavorites]' started.
 Test Case '-[CatinderTests.FavoritesStoreTests testRemoveAllClearsSavedFavorites]' passed (0.002 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testRemoveThenAddAgainAppendsAtTheEnd]' started.
-Test Case '-[CatinderTests.FavoritesStoreTests testRemoveThenAddAgainAppendsAtTheEnd]' passed (0.001 seconds).
+Test Case '-[CatinderTests.FavoritesStoreTests testRemoveThenAddAgainAppendsAtTheEnd]' passed (0.002 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testStartsEmpty]' started.
 Test Case '-[CatinderTests.FavoritesStoreTests testStartsEmpty]' passed (0.001 seconds).
 Test Case '-[CatinderTests.FavoritesStoreTests testUnreadableSavedDataStartsEmptyAndSavingWorksAgain]' started.
 Test Case '-[CatinderTests.FavoritesStoreTests testUnreadableSavedDataStartsEmptyAndSavingWorksAgain]' passed (0.002 seconds).
-Test Suite 'FavoritesStoreTests' passed at 2026-12-15 02:02:40.557.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.016 (0.019) seconds
-Test Suite 'FavoritesViewModelTests' started at 2026-12-15 02:02:40.557.
+Test Suite 'FavoritesStoreTests' passed at 2026-12-15 02:28:14.456.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.022 (0.025) seconds
+Test Suite 'FavoritesViewModelTests' started at 2026-12-15 02:28:14.456.
 Test Case '-[CatinderTests.FavoritesViewModelTests testRemoveUpdatesStoreAndNotifies]' started.
-Test Case '-[CatinderTests.FavoritesViewModelTests testRemoveUpdatesStoreAndNotifies]' passed (0.002 seconds).
+Test Case '-[CatinderTests.FavoritesViewModelTests testRemoveUpdatesStoreAndNotifies]' passed (0.003 seconds).
 Test Case '-[CatinderTests.FavoritesViewModelTests testShowsWhatTheStoreHasInOrder]' started.
 Test Case '-[CatinderTests.FavoritesViewModelTests testShowsWhatTheStoreHasInOrder]' passed (0.002 seconds).
-Test Suite 'FavoritesViewModelTests' passed at 2026-12-15 02:02:40.562.
+Test Suite 'FavoritesViewModelTests' passed at 2026-12-15 02:28:14.461.
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
-Test Suite 'LaunchConfigurationTests' started at 2026-12-15 02:02:40.562.
+Test Suite 'LaunchConfigurationTests' started at 2026-12-15 02:28:14.461.
 Test Case '-[CatinderTests.LaunchConfigurationTests testFailFirstScenarioFailsFirstRequest]' started.
-Test Case '-[CatinderTests.LaunchConfigurationTests testFailFirstScenarioFailsFirstRequest]' passed (0.000 seconds).
+Test Case '-[CatinderTests.LaunchConfigurationTests testFailFirstScenarioFailsFirstRequest]' passed (0.001 seconds).
 Test Case '-[CatinderTests.LaunchConfigurationTests testFailFirstServiceFailsOnceThenReturnsMilo]' started.
-Test Case '-[CatinderTests.LaunchConfigurationTests testFailFirstServiceFailsOnceThenReturnsMilo]' passed (2.021 seconds).
+Test Case '-[CatinderTests.LaunchConfigurationTests testFailFirstServiceFailsOnceThenReturnsMilo]' passed (2.022 seconds).
 Test Case '-[CatinderTests.LaunchConfigurationTests testMissingOrUnknownScenarioStillWorks]' started.
-Test Case '-[CatinderTests.LaunchConfigurationTests testMissingOrUnknownScenarioStillWorks]' passed (0.001 seconds).
+Test Case '-[CatinderTests.LaunchConfigurationTests testMissingOrUnknownScenarioStillWorks]' passed (0.002 seconds).
 Test Case '-[CatinderTests.LaunchConfigurationTests testResetOnlyWhenFlagIsOne]' started.
 Test Case '-[CatinderTests.LaunchConfigurationTests testResetOnlyWhenFlagIsOne]' passed (0.001 seconds).
 Test Case '-[CatinderTests.LaunchConfigurationTests testScenariosOtherThanFailFirstDoNotFailFirst]' started.
-Test Case '-[CatinderTests.LaunchConfigurationTests testScenariosOtherThanFailFirstDoNotFailFirst]' passed (0.007 seconds).
-Test Suite 'LaunchConfigurationTests' passed at 2026-12-15 02:02:42.596.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 2.031 (2.034) seconds
-Test Suite 'LaunchResetTests' started at 2026-12-15 02:02:42.596.
+Test Case '-[CatinderTests.LaunchConfigurationTests testScenariosOtherThanFailFirstDoNotFailFirst]' passed (0.008 seconds).
+Test Suite 'LaunchConfigurationTests' passed at 2026-12-15 02:28:16.497.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 2.034 (2.036) seconds
+Test Suite 'LaunchResetTests' started at 2026-12-15 02:28:16.498.
 Test Case '-[CatinderTests.LaunchResetTests testLaunchWithoutResetKeepsFavoritesAndFilter]' started.
-Test Case '-[CatinderTests.LaunchResetTests testLaunchWithoutResetKeepsFavoritesAndFilter]' passed (0.005 seconds).
+Test Case '-[CatinderTests.LaunchResetTests testLaunchWithoutResetKeepsFavoritesAndFilter]' passed (0.004 seconds).
 Test Case '-[CatinderTests.LaunchResetTests testResetClearsFavoritesAndFilter]' started.
 Test Case '-[CatinderTests.LaunchResetTests testResetClearsFavoritesAndFilter]' passed (0.004 seconds).
-Test Suite 'LaunchResetTests' passed at 2026-12-15 02:02:42.606.
+Test Suite 'LaunchResetTests' passed at 2026-12-15 02:28:16.507.
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
-Test Suite 'StarterCatinderTests' started at 2026-12-15 02:02:42.606.
+Test Suite 'StarterCatinderTests' started at 2026-12-15 02:28:16.508.
 Test Case '-[CatinderTests.StarterCatinderTests testFixtureCyclesOffline]' started.
-Test Case '-[CatinderTests.StarterCatinderTests testFixtureCyclesOffline]' passed (2.024 seconds).
-Test Suite 'StarterCatinderTests' passed at 2026-12-15 02:02:44.631.
-	 Executed 1 test, with 0 failures (0 unexpected) in 2.024 (2.025) seconds
-Test Suite 'CatinderTests.xctest' passed at 2026-12-15 02:02:44.632.
-	 Executed 37 tests, with 0 failures (0 unexpected) in 9.178 (9.195) seconds
-Test Suite 'All tests' passed at 2026-12-15 02:02:44.633.
-	 Executed 37 tests, with 0 failures (0 unexpected) in 9.178 (9.195) seconds
+Test Case '-[CatinderTests.StarterCatinderTests testFixtureCyclesOffline]' passed (2.022 seconds).
+Test Suite 'StarterCatinderTests' passed at 2026-12-15 02:28:18.531.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.022 (2.023) seconds
+Test Suite 'CatinderTests.xctest' passed at 2026-12-15 02:28:18.531.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 9.234 (9.250) seconds
+Test Suite 'All tests' passed at 2026-12-15 02:28:18.532.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 9.234 (9.251) seconds
 ** TEST SUCCEEDED **
